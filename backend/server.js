@@ -1,11 +1,13 @@
 const express = require('express');
 const bookRoutes = require('./src/presentation/routes/bookRoutes');
 const errorHandler = require('./src/presentation/middlewares/errorHandler');
+const corsMiddleware = require('./src/presentation/middlewares/cors');
 
 const app = express();
 
+app.use(corsMiddleware);
+
 app.use(express.json());
-app.use(express.static('public'));
 
 // Routes
 app.use('/api/books', bookRoutes);

@@ -6,7 +6,13 @@ class BookController {
         try {
             const { status } = req.query;
             const result = await bookService.getAllBooks(status);
-            res.json(result);
+
+            res.json({
+                success: true,
+                data: result,
+                timestamp: new Date().toISOString()
+            });
+
         } catch (err) {
             next(err);
         }
@@ -15,7 +21,13 @@ class BookController {
     async getBookById(req, res, next) {
         try {
             const book = await bookService.getBookById(req.params.id);
-            res.json(book);
+
+            res.json({
+                success: true,
+                data: book,
+                timestamp: new Date().toISOString()
+            });
+
         } catch (err) {
             next(err);
         }
@@ -24,7 +36,13 @@ class BookController {
     async createBook(req, res, next) {
         try {
             const book = await bookService.createBook(req.body);
-            res.status(201).json(book);
+
+            res.json({
+                success: true,
+                data: book,
+                timestamp: new Date().toISOString()
+            });
+
         } catch (err) {
             next(err);
         }
@@ -32,8 +50,17 @@ class BookController {
 
     async updateBook(req, res, next) {
         try {
-            const book = await bookService.updateBook(req.params.id, req.body);
-            res.json(book);
+            const book = await bookService.updateBook(
+                req.params.id,
+                req.body
+            );
+
+            res.json({
+                success: true,
+                data: book,
+                timestamp: new Date().toISOString()
+            });
+
         } catch (err) {
             next(err);
         }
@@ -42,7 +69,13 @@ class BookController {
     async borrowBook(req, res, next) {
         try {
             const book = await bookService.borrowBook(req.params.id);
-            res.json(book);
+
+            res.json({
+                success: true,
+                data: book,
+                timestamp: new Date().toISOString()
+            });
+
         } catch (err) {
             next(err);
         }
@@ -51,7 +84,13 @@ class BookController {
     async returnBook(req, res, next) {
         try {
             const book = await bookService.returnBook(req.params.id);
-            res.json(book);
+
+            res.json({
+                success: true,
+                data: book,
+                timestamp: new Date().toISOString()
+            });
+
         } catch (err) {
             next(err);
         }
@@ -60,7 +99,13 @@ class BookController {
     async deleteBook(req, res, next) {
         try {
             const result = await bookService.deleteBook(req.params.id);
-            res.json(result);
+
+            res.json({
+                success: true,
+                data: result,
+                timestamp: new Date().toISOString()
+            });
+
         } catch (err) {
             next(err);
         }
